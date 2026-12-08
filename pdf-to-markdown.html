@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>PDF to Markdown | Karoshi</title><link rel="stylesheet" href="pdf-tool.css"></head><body>
+<main><header><p class="brand">Karoshi · PDF → Markdown</p><label><span id="languageLabel">言語 / Language</span> <select id="language"><option value="ja">日本語</option><option value="en">English</option></select></label></header>
+<h1 id="heading">会話PDFをMarkdownに変換</h1><p id="intro">ブラウザーで会話全体をPDFに保存し、そのファイルをここで変換します。ページの読み取りやPDFの送信はしません。</p>
+<ol><li id="step1">ChatGPTで会話を開き、印刷から「PDFとして保存」→「すべてのページ」。範囲選択は不要です。</li><li id="step2">長い会話は、PDFに最初の質問と最後の回答があるか確認してください。このツールはPDFにない内容を復元できません。</li></ol>
+<section id="drop"><label id="prompt" for="file">PDFを選択、またはこの枠にドロップ</label><input type="file" accept=".pdf,application/pdf" id="file"></section>
+<p id="limits">50 MB・300ページまで。文字層のみ対応（OCRなし）。コードや表の見た目・会話の役割は復元しません。</p><output id="status" role="status" aria-live="polite"></output>
+<p><button type="button" id="download" disabled>Markdownを保存</button> <button type="button" id="cancel" hidden>中止</button></p>
+<details id="previewBox" hidden><summary id="previewLabel">変換結果の先頭を確認</summary><pre id="preview"></pre></details>
+<footer><a href="PDFJS-LICENSE.txt">Mozilla PDF.js license</a> · <a href="CMAPS-LICENSE.txt">CMap license</a> · <a href="FONT-FOXIT-LICENSE.txt">Foxit font license</a> · <a href="FONT-LIBERATION-LICENSE.txt">Liberation font license</a></footer>
+</main><script src="pdf-tool-ui.mjs" type="module"></script></body></html>
